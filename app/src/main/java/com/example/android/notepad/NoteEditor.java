@@ -466,8 +466,7 @@ public class NoteEditor extends Activity {
 
         Intent send = new Intent(Intent.ACTION_SEND);
         send.setType("text/plain");
-        send.putExtra(Intent.EXTRA_SUBJECT, title);
-        send.putExtra(Intent.EXTRA_TITLE, title);
+        // 标题已并入正文，这里不再额外设置 SUBJECT/TITLE，避免分享预览里标题重复出现
         send.putExtra(Intent.EXTRA_TEXT, title + "\n\n" + body);
         startActivity(Intent.createChooser(send, getString(R.string.share_title)));
     }
